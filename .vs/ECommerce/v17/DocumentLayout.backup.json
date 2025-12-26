@@ -1,0 +1,73 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\c\\Documents\\projet\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|c:\\users\\c\\documents\\projet\\src\\ecommerce.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|solutionrelative:src\\ecommerce.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|c:\\users\\c\\documents\\projet\\src\\ecommerce.web\\views\\home\\fashion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|solutionrelative:src\\ecommerce.web\\views\\home\\fashion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|c:\\users\\c\\documents\\projet\\src\\ecommerce.web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F858CD31-D186-4DC8-8CD9-C11ADF72918B}|src\\ECommerce.Web\\ECommerce.Web.csproj|solutionrelative:src\\ecommerce.web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Fashion.cshtml",
+              "DocumentMoniker": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Views\\Home\\Fashion.cshtml",
+              "RelativeDocumentMoniker": "src\\ECommerce.Web\\Views\\Home\\Fashion.cshtml",
+              "ToolTip": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Views\\Home\\Fashion.cshtml",
+              "RelativeToolTip": "src\\ECommerce.Web\\Views\\Home\\Fashion.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T21:27:36.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\ECommerce.Web\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "src\\ECommerce.Web\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T21:27:24.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Program.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Web\\Program.cs",
+              "ToolTip": "C:\\Users\\c\\Documents\\projet\\src\\ECommerce.Web\\Program.cs",
+              "RelativeToolTip": "src\\ECommerce.Web\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T17:42:32.392Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

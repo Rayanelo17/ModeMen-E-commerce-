@@ -1,0 +1,112 @@
+@model ModeMen.Web.Services.Cart
+@{
+    ViewData["Title"] = "Votre Panier";
+}
+
+<div class="container py-5">
+    <h1 class="display-5 fw-bold mb-5">Votre Panier</h1>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-muted">
+                    <path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+            </div>
+            <p class="mb-4 text-muted">Votre panier est vide pour le moment.</p>
+            <a href="/Catalog" class="btn btn-dark px-4 py-2 text-uppercase ls-1" style="border-radius: 0;">Continuer mes achats</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="border-bottom">
+                            <tr class="text-uppercase small text-muted" style="letter-spacing: 1px;">
+                                <th class="border-0 pb-3" style="width: 50%">Produit</th>
+                                <th class="border-0 pb-3">Prix</th>
+                                <th class="border-0 pb-3">Quantité</th>
+                                <th class="border-0 pb-3 text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var i in Model.Items)
+                            {
+                                <tr class="border-bottom">
+                                    <td class="py-4 border-0">
+                                        <div class="d-flex align-items-center">
+                                             <!-- Image placeholder logic - ideally passed from backend, assuming purely illustrative URL for now or if backend supported it -->
+                                            <div class="bg-light me-3 d-flex align-items-center justify-content-center overflow-hidden" style="width: 80px; height: 100px;">
+                                                 <!-- Note: In a real scenario, we'd need the image URL in the CartItemViewModel. 
+                                                      Using a placeholder or trying to guess based on ID if available -->
+                                                <img src="https://via.placeholder.com/160x200?text=@i.Name.Substring(0,1)" class="w-100 h-100 object-fit-cover" alt="@i.Name">
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold text-dark">@i.Name</div>
+                                                <div class="small text-muted mt-1">
+                                                    @if(!string.IsNullOrEmpty(i.Size)) { <span class="me-2">Taille: @i.Size</span> }
+                                                    @if(!string.IsNullOrEmpty(i.Color)) { <span>Couleur: @i.Color</span> }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 border-0 text-dark">@i.UnitPrice.ToString("C0")</td>
+                                    <td class="py-4 border-0">
+                                        <div class="d-flex align-items-center border" style="width: fit-content;">
+                                            <form method="post" asp-action="Add" class="d-flex">
+                                                <input type="hidden" name="productId" value="@i.ProductId" />
+                                                @if (i.VariantId.HasValue) { <input type="hidden" name="variantId" value="@i.VariantId" /> }
+                                                <input type="hidden" name="quantity" value="-1" />
+                                                <button type="submit" class="btn btn-link text-dark text-decoration-none px-3 py-1 hover-opacity">-</button>
+                                            </form>
+                                            <span class="text-dark fw-medium px-2">@i.Quantity</span>
+                                            <form method="post" asp-action="Add" class="d-flex">
+                                                <input type="hidden" name="productId" value="@i.ProductId" />
+                                                @if (i.VariantId.HasValue) { <input type="hidden" name="variantId" value="@i.VariantId" /> }
+                                                <input type="hidden" name="quantity" value="1" />
+                                                <button type="submit" class="btn btn-link text-dark text-decoration-none px-3 py-1 hover-opacity">+</button>
+                                            </form>
+                                        </div>
+                                        <form method="post" asp-action="Remove" class="mt-2">
+                                            <input type="hidden" name="productId" value="@i.ProductId" />
+                                            @if (i.VariantId.HasValue) { <input type="hidden" name="variantId" value="@i.VariantId" /> }
+                                            <button type="submit" class="btn btn-link p-0 text-muted small text-decoration-underline">Supprimer</button>
+                                        </form>
+                                    </td>
+                                    <td class="py-4 border-0 fw-bold text-dark text-end">@((i.UnitPrice * i.Quantity).ToString("C0"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bg-light p-4 sticky-top" style="top: 100px;">
+                    <h5 class="text-uppercase ls-1 mb-4">Récapitulatif</h5>
+                    <div class="d-flex justify-content-between mb-2 text-muted">
+                        <span>Sous-total</span>
+                        <span>@Model.Total.ToString("C0")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4 text-muted">
+                        <span>Livraison</span>
+                        <span class="text-success">Gratuite</span>
+                    </div>
+                    <hr class="mb-4">
+                    <div class="d-flex justify-content-between mb-4 fs-5 fw-bold text-dark">
+                        <span>Total</span>
+                        <span>@Model.Total.ToString("C0")</span>
+                    </div>
+                    <a href="/Checkout" class="btn btn-dark w-100 text-uppercase ls-1 py-3" style="border-radius: 0;">Paiement</a>
+                    <a href="/Catalog" class="btn btn-link text-muted w-100 mt-3 text-decoration-none small">
+                        ← Continuer mes achats
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

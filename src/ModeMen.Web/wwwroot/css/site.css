@@ -1,0 +1,354 @@
+/* Premium Light Design System */
+:root {
+    /* Colors */
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f8f9fa;
+    /* Light Gray */
+
+    --color-text-primary: #0f172a;
+    /* Deep Navy Blue */
+    --color-text-secondary: #475569;
+    /* Slate Gray */
+
+    --color-accent: #d4af37;
+    /* Metallic Gold */
+    --color-accent-hover: #b59226;
+
+    --color-border: #e2e8f0;
+    /* Light border */
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+
+    /* Shadows & Effects */
+    --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* Utilities */
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.ls-2 {
+    letter-spacing: 2px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-primary) !important;
+}
+
+.nav-link {
+    color: var(--color-text-secondary) !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-accent) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--color-text-primary);
+    /* Navy Button */
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-dark {
+    border: 1px solid var(--color-text-primary);
+    color: var(--color-text-primary);
+    background: transparent;
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--color-text-primary);
+    color: #ffffff;
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.btn-accent:hover {
+    background-color: var(--color-accent-hover);
+    color: #ffffff;
+}
+
+/* Cards */
+.card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-accent);
+}
+
+.card-img-top {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.text-muted {
+    color: var(--color-text-secondary) !important;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    /* Gold focus ring */
+    border-color: var(--color-accent);
+    color: var(--color-text-primary);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    padding: 4rem 0;
+    margin-top: 5rem;
+}
+
+/* Home Hero */
+.hero-section {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Light overlay to ensure text readability on image if needed, 
+   but for premium look, we often use white text with shadow on dark image 
+   OR dark text on light image. 
+   Here we use a dark overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.95);
+    /* Light card on top of image */
+    padding: 4rem;
+    border-radius: 0;
+    box-shadow: var(--shadow-soft);
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+/* Modern Product Card */
+.product-card-modern {
+    transition: all 0.3s ease;
+
+}
+
+.product-card-modern .img-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.product-card-modern img {
+    transition: transform 0.5s ease;
+}
+
+.product-card-modern:hover img {
+    transform: scale(1.05);
+    /* Zoom effect */
+}
+
+/* Hover Reveal (Quick Actions) */
+.hover-reveal {
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(10px);
+}
+
+.product-card-modern:hover .hover-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Color Dots */
+.color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    margin-right: 4px;
+}
+
+/* Tailwind-inspired Modern Utilities */
+.shadow-soft-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025) !important;
+}
+
+.rounded-2xl {
+    border-radius: 1rem !important;
+    /* ~16px */
+}
+
+.bg-gray-50 {
+    background-color: #f9fafb !important;
+}
+
+.text-gray-500 {
+    color: #6b7280 !important;
+}
+
+.form-control-tailwind {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    /* rounded-lg */
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.form-control-tailwind:focus {
+    background-color: #ffffff;
+    border-color: #4f46e5;
+    /* Indigo-600-ish */
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+.btn-tailwind-primary {
+    background-color: #111827;
+    /* Gray-900 */
+    color: white;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.btn-tailwind-primary:hover {
+    background-color: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.auth-split-layout {
+    min-height: 80vh;
+    /* Adjust as needed */
+}

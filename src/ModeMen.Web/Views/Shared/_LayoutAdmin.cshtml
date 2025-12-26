@@ -1,0 +1,94 @@
+@using Microsoft.AspNetCore.Identity
+@using ModeMen.Infrastructure.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] - ModeMen Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { 
+      theme: { 
+        extend: { 
+          colors: { 
+            primary: '#1c1917', // Warm Gray 900
+            accent: '#000000',  // Pure Black for luxury feel
+            secondary: '#44403c' // Stone 700
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        } 
+      } 
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-white border-b relative z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="/Admin" class="text-xl font-serif font-bold tracking-tight uppercase text-primary">ModeMen <span class="text-xs font-sans font-normal bg-stone-100 px-2 py-1 rounded ml-1 tracking-wider">Admin</span></a>
+        <nav class="flex items-center gap-6 text-sm font-medium text-secondary">
+          <div class="relative" id="dd-catalog">
+            <button type="button" class="hover:text-accent" data-dd-toggle="dd-catalog-menu" aria-haspopup="true" aria-expanded="false">Catalogue ▾</button>
+            <div id="dd-catalog-menu" class="absolute hidden bg-white border rounded mt-2 p-2 w-56 shadow z-50">
+              <a class="block px-3 py-1 hover:bg-gray-100" href="/ProductsAdmin">Produits</a>
+              <a class="block px-3 py-1 hover:bg-gray-100" href="/OrdersAdmin">Commandes</a>
+            </div>
+          </div>
+          <a class="hover:text-accent" href="/Admin">Dashboard</a>
+          <a class="hover:text-accent" href="/">Voir le site</a>
+          @if (SignInManager.IsSignedIn(User))
+          {
+            <div class="relative group">
+              <button class="hover:text-accent">@User.Identity!.Name ▾</button>
+              <div class="absolute right-0 hidden group-hover:block bg-white border rounded mt-2 p-2 w-56 shadow">
+                <a class="block px-3 py-1 hover:bg-gray-100" asp-area="Identity" asp-page="/Account/Manage/Index">Mon compte</a>
+                <form method="post" asp-area="Identity" asp-page="/Account/Logout">
+                  <button class="block text-left w-full px-3 py-1 hover:bg-gray-100" type="submit">Se déconnecter</button>
+                </form>
+              </div>
+            </div>
+          }
+          else
+          {
+            <a class="hover:text-accent" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
+          }
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    @if (TempData["Success"] is string msg)
+    {
+      <div class="mb-4 rounded bg-green-50 border border-green-200 text-green-800 px-4 py-3">@msg</div>
+    }
+    @RenderBody()
+  </main>
+  @RenderSection("Scripts", required: false)
+<script>
+  (function(){
+    const btn = document.querySelector('[data-dd-toggle="dd-catalog-menu"]');
+    const menu = document.getElementById('dd-catalog-menu');
+    if (!btn || !menu) return;
+    function close(){ menu.classList.add('hidden'); btn.setAttribute('aria-expanded','false'); }
+    function open(){ menu.classList.remove('hidden'); btn.setAttribute('aria-expanded','true'); }
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (expanded) close(); else open();
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.classList.contains('hidden')) close();
+    });
+    // Garder ouvert si on clique à l'intérieur
+    menu.addEventListener('click', (e) => e.stopPropagation());
+  })();
+</script>
+</body>
+</html>
+

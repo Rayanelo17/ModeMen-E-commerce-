@@ -1,0 +1,258 @@
+@using Microsoft.AspNetCore.Identity
+@using ModeMen.Infrastructure.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject ModeMen.Web.Services.ICartService CartService
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] - ModeMen Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#111827', accent: '#0ea5e9' },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+@{ var cart = await CartService.GetAsync(); var cartQty = cart.Items.Sum(i => i.Quantity); }
+  <header class="sticky top-0 z-50 bg-white border-b">
+    <div class="bg-black text-white text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-center tracking-wide">Livraison gratuite dès 500 MAD • Retours sous 30 jours</div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-8">
+        <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a href="/" class="text-2xl font-light tracking-[0.3em] uppercase">ModeMen</a>
+        
+        <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest">
+          <a href="/Catalog?categorySlug=Homme" class="hover:text-gray-600 transition-colors">Collection</a>
+          <a href="/Catalog" class="hover:text-gray-600 transition-colors">Nouveautés</a>
+        </nav>
+        
+        <div class="flex items-center gap-6">
+          <button id="searchBtn" class="hidden md:block hover:text-gray-600 transition-colors" aria-label="Rechercher">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </button>
+          
+          @if (User.IsInRole("Admin"))
+          {
+            <div class="relative group hidden md:block">
+              <button class="text-xs uppercase tracking-wider hover:text-gray-600 transition-colors">Admin ▾</button>
+              <div class="absolute right-0 hidden group-hover:block bg-white border shadow-lg mt-2 min-w-[220px]">
+                <a class="block px-4 py-2 text-xs hover:bg-gray-50 transition-colors" href="/Admin">Dashboard</a>
+                <div class="border-t my-1"></div>
+                <a class="block px-4 py-2 text-xs hover:bg-gray-50 transition-colors" href="/ProductsAdmin">Produits</a>
+                <a class="block px-4 py-2 text-xs hover:bg-gray-50 transition-colors" href="/ProductTypesAdmin">Types</a>
+                <a class="block px-4 py-2 text-xs hover:bg-gray-50 transition-colors" href="/CategoriesAdmin">Catégories</a>
+                <a class="block px-4 py-2 text-xs hover:bg-gray-50 transition-colors" href="/OrdersAdmin">Commandes</a>
+              </div>
+            </div>
+          }
+          
+          @await Html.PartialAsync("_LoginIconPartial")
+          
+          <a href="#" id="miniCartBtn" class="relative hover:text-gray-600 transition-colors" aria-label="Panier">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            @if (cartQty > 0)
+            {
+              <span class="absolute -top-2 -right-2 bg-black text-white text-[10px] font-medium leading-4 min-w-[18px] h-[18px] rounded-full flex items-center justify-center">@cartQty</span>
+            }
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Search bar expandable -->
+    <div id="searchBar" class="hidden border-t">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <form method="get" action="/Catalog" class="relative max-w-2xl mx-auto">
+          <input name="search" class="w-full border-b-2 border-black px-4 py-3 text-lg focus:outline-none bg-transparent" placeholder="Rechercher..." autofocus />
+          <button type="button" id="searchClose" class="absolute right-0 top-1/2 -translate-y-1/2 p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <!-- Mobile drawer -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/50" data-overlay></div>
+    <div class="absolute right-0 top-0 h-full w-72 bg-white shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="text-xl font-semibold">Menu</div>
+        <button id="mobileMenuClose" class="p-2 border rounded" aria-label="Fermer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <a class="py-2 hover:text-accent" href="/Catalog?categorySlug=Homme">Homme</a>
+      <a class="py-2 hover:text-accent" href="/Catalog">Catalogue</a>
+      <form method="get" action="/Catalog" class="mt-2">
+        <input name="search" class="w-full border rounded px-3 py-2 text-sm" placeholder="Rechercher produits..." />
+      </form>
+      <div class="mt-auto pt-4 border-t text-xs text-gray-500">© @DateTime.UtcNow.Year Fashion</div>
+    </div>
+  </div>
+ <!-- Mini cart drawer -->
+ <div id="miniCart" class="fixed inset-0 z-40 hidden">
+   <div class="absolute inset-0 bg-black/50" data-overlay></div>
+   <div class="absolute right-0 top-0 h-full w-80 max-w-[90%] bg-white shadow-xl p-6 flex flex-col gap-4">
+     <div class="flex items-center justify-between">
+       <div class="text-lg font-semibold">Votre panier</div>
+       <button id="miniCartClose" class="p-2 border rounded" aria-label="Fermer">
+         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+       </button>
+     </div>
+     @if (!cart.Items.Any())
+     {
+       <div class="text-sm text-gray-600">Votre panier est vide.</div>
+     }
+     else
+     {
+       <div class="flex-1 overflow-auto divide-y">
+         @foreach (var i in cart.Items)
+         {
+           <div class="py-3 flex items-start justify-between gap-3">
+             <div class="text-sm">
+               <div class="font-medium">@i.Name</div>
+               @if (!string.IsNullOrEmpty(i.Size) || !string.IsNullOrEmpty(i.Color))
+               {
+                 <div class="text-gray-500">@i.Size @i.Color</div>
+               }
+               <div class="text-gray-500">Qté: @i.Quantity</div>
+             </div>
+             <div class="text-sm font-semibold text-accent">@((i.UnitPrice * i.Quantity).ToString("C0"))</div>
+           </div>
+         }
+       </div>
+       <div class="pt-2 border-t">
+         <div class="flex items-center justify-between text-sm mb-3">
+           <div>Total</div>
+           <div class="font-semibold">@cart.Total.ToString("C0")</div>
+         </div>
+         <div class="flex gap-2">
+           <a href="/Cart" class="flex-1 border rounded px-3 py-2 text-center">Voir le panier</a>
+           <a href="/Checkout" class="flex-1 bg-accent text-white rounded px-3 py-2 text-center">Payer</a>
+         </div>
+       </div>
+     }
+   </div>
+ </div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    @if (TempData["Notice"] is string notice)
+    {
+      <div class="mb-4 rounded bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3">@notice</div>
+    }
+    @if (TempData["CartMessage"] is string cartMsg)
+    {
+      <div class="mb-4 rounded bg-green-50 border border-green-200 text-green-800 px-4 py-3">@cartMsg</div>
+    }
+    @if (TempData["Success"] is string msg)
+    {
+      <div class="mb-4 rounded bg-green-50 border border-green-200 text-green-800 px-4 py-3">@msg</div>
+    }
+    @RenderBody()
+  </main>
+  <footer class="bg-black text-white border-t border-gray-800 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+      <div>
+        <div class="text-2xl font-light tracking-[0.3em] uppercase mb-4">ModeMen</div>
+        <p class="text-gray-400 font-light leading-relaxed">Élégance intemporelle. Découvrez notre collection exclusive pour homme.</p>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest mb-4">Navigation</div>
+        <ul class="space-y-3 text-gray-400">
+          <li><a class="hover:text-white transition-colors" href="/Catalog?categorySlug=Homme">Collection Homme</a></li>
+          <li><a class="hover:text-white transition-colors" href="/Catalog">Nouveautés</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest mb-4">Service Client</div>
+        <ul class="space-y-3 text-gray-400">
+          <li><a class="hover:text-white transition-colors" href="#">Livraison & Retours</a></li>
+          <li><a class="hover:text-white transition-colors" href="#">Guide des tailles</a></li>
+          <li><a class="hover:text-white transition-colors" href="#">Nous contacter</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest mb-4">Newsletter</div>
+        <p class="text-gray-400 mb-4 font-light">Recevez nos actualités et offres exclusives.</p>
+        <form onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');" class="flex gap-2">
+          <input type="email" required placeholder="Votre email" class="flex-1 bg-transparent border border-gray-700 px-4 py-3 text-sm focus:outline-none focus:border-white transition-colors" />
+          <button class="bg-white text-black px-6 py-3 text-xs uppercase tracking-wider hover:bg-gray-200 transition-colors">OK</button>
+        </form>
+      </div>
+    </div>
+    <div class="flex items-center justify-center gap-4 pb-2">
+      <a href="#" aria-label="Instagram" class="text-gray-500 hover:text-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm11 1a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook" class="text-gray-500 hover:text-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7.5c0-1.2.3-2 2-2H17V2.1c-.4-.1-1.6-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.4V10H7v4h3v8h3z"/></svg>
+      </a>
+      <a href="#" aria-label="TikTok" class="text-gray-500 hover:text-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.3c-2 0-3.8-.7-5.2-1.9V16c0 3.6-2.9 6.5-6.5 6.5S2.8 19.6 2.8 16 5.7 9.5 9.3 9.5c.3 0 .6 0 .9.1V13c-.3-.1-.6-.1-.9-.1-1.7 0-3 1.4-3 3.1s1.4 3.1 3.1 3.1 3.1-1.4 3.1-3.1V2h3.1c.9 1.8 2.9 3.1 5.1 3.1V8.3z"/></svg>
+      </a>
+    </div>
+    <div class="border-t py-4 text-xs text-gray-500 text-center">© @DateTime.UtcNow.Year Fashion. Tous droits réservés.</div>
+  </footer>
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu?.classList.toggle('hidden');
+    });
+    
+    // Search bar toggle
+    const searchBtn = document.getElementById('searchBtn');
+    const searchBar = document.getElementById('searchBar');
+    const searchClose = document.getElementById('searchClose');
+    searchBtn?.addEventListener('click', () => {
+      searchBar?.classList.toggle('hidden');
+    });
+    searchClose?.addEventListener('click', () => {
+      searchBar?.classList.add('hidden');
+    });
+    
+    // Mini cart
+    const miniCartBtn = document.getElementById('miniCartBtn');
+    const miniCart = document.getElementById('miniCart');
+    const miniCartClose = document.getElementById('miniCartClose');
+    const miniCartBackdrop = miniCart?.querySelector('[data-overlay]');
+
+    miniCartBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      miniCart?.classList.remove('hidden');
+    });
+
+    const closeMiniCart = () => miniCart?.classList.add('hidden');
+
+    miniCartClose?.addEventListener('click', closeMiniCart);
+    miniCartBackdrop?.addEventListener('click', closeMiniCart);
+  </script>
+  @RenderSection("Scripts", required: false)
+  @RenderSection("Scripts_Hero", required: false)
+  @RenderSection("Scripts_Details", required: false)
+</body>
+</html>
+

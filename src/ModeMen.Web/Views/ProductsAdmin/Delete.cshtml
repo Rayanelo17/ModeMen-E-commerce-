@@ -1,0 +1,22 @@
+@model ModeMen.Domain.Entities.Product
+@{
+    ViewData["Title"] = "Supprimer Produit";
+}
+<h2 class="text-xl font-semibold mb-4">Supprimer Produit</h2>
+<div class="bg-white border rounded p-4 mb-4 text-sm">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+    <div class="text-gray-500">Nom</div>
+    <div class="sm:col-span-2">@Model.Name</div>
+    <div class="text-gray-500">Catégorie</div>
+    <div class="sm:col-span-2">@Model.Category?.Name</div>
+    <div class="text-gray-500">Prix</div>
+    <div class="sm:col-span-2">@Model.Price.ToString("C2")</div>
+  </div>
+</div>
+<form method="post" class="flex gap-2">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="bg-red-600 text-white rounded px-3 py-2">Supprimer</button>
+    <a class="border rounded px-3 py-2" asp-action="Index">Annuler</a>
+</form>
+

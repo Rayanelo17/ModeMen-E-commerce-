@@ -1,0 +1,24 @@
+@model ModeMen.Domain.Entities.ProductImage
+@{
+    ViewData["Title"] = "Modifier Image";
+    var product = (ModeMen.Domain.Entities.Product)ViewBag.Product;
+}
+<h2 class="text-xl font-semibold mb-4">Modifier Image - @product?.Name</h2>
+<form method="post" enctype="multipart/form-data" class="space-y-4 max-w-xl">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProductId" />
+    <div>
+        <label class="block text-sm font-medium mb-1">Fichier image (optionnel)</label>
+        <input type="file" name="image" class="border rounded px-3 py-2 w-full" accept="image/png, image/jpeg" />
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Ordre</label>
+        <input asp-for="SortOrder" class="border rounded px-3 py-2 w-full" />
+    </div>
+    <div class="flex gap-2">
+        <button class="bg-accent text-white rounded px-3 py-2" type="submit">Enregistrer</button>
+        <a class="border rounded px-3 py-2" asp-action="Index" asp-route-productId="@Model.ProductId">Annuler</a>
+    </div>
+</form>
+

@@ -1,0 +1,68 @@
+@page
+@model LoginModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="container-fluid p-0 overflow-hidden bg-white">
+    <div class="row g-0 min-vh-100">
+        <!-- Visual Column (Cover Image) -->
+        <div class="col-lg-6 d-none d-lg-block position-relative bg-light">
+            <img src="/images/login-cover.png" 
+                 class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" 
+                 alt="ModeMen Collection">
+            <div class="position-absolute bottom-0 start-0 w-100 p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                <h2 class="text-white display-6 fw-bold mb-2">L'élégance au quotidien.</h2>
+                <p class="text-white-50 lead mb-0">Retrouvez votre style unique.</p>
+            </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center bg-white">
+            <div class="w-100 p-4 p-md-5" style="max-width: 500px;">
+                <div class="mb-5 text-center">
+                    <h1 class="display-6 fw-bold text-dark mb-2">Bienvenue</h1>
+                    <p class="text-muted">Connectez-vous à votre compte</p>
+                </div>
+
+                <form id="account" method="post" class="needs-validation" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 bg-danger-subtle text-danger mb-4 rounded-3 small"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Input.Email" class="form-label small fw-semibold text-gray-500">EMAIL</label>
+                        <input asp-for="Input.Email" class="form-control form-control-tailwind" autocomplete="username" placeholder="nom@exemple.com" />
+                        <span asp-validation-for="Input.Email" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label asp-for="Input.Password" class="form-label small fw-semibold text-gray-500">MOT DE PASSE</label>
+                            <a asp-page="./ForgotPassword" class="small text-primary text-decoration-none fw-medium">Oublié ?</a>
+                        </div>
+                        <input asp-for="Input.Password" class="form-control form-control-tailwind" autocomplete="current-password" placeholder="••••••••" />
+                        <span asp-validation-for="Input.Password" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input asp-for="Input.RememberMe" class="form-check-input" />
+                            <label class="form-check-label text-muted small" asp-for="Input.RememberMe">Se souvenir de moi pendant 30 jours</label>
+                        </div>
+                    </div>
+
+                    <button id="login-submit" type="submit" class="btn btn-tailwind-primary w-100 mb-4 shadow-sm">Se connecter</button>
+
+                    <div class="text-center text-muted small">
+                        Pas encore de compte ? 
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-dark fw-bold text-decoration-none">Créer un compte</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,14 @@
+@model ModeMen.Domain.Entities.Order
+@{
+    ViewData["Title"] = "Confirmation";
+}
+<h2>Commande confirmée</h2>
+<p>Merci, votre commande #@Model.Id a été créée.</p>
+<h4>Détails</h4>
+<ul>
+    <li>Nom: @Model.CustomerName</li>
+    <li>Email: @Model.Email</li>
+    <li>Adresse: @Model.Address, @Model.City, @Model.Country</li>
+    <li>Total: @Model.Total.ToString("C2")</li>
+</ul>
+

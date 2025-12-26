@@ -1,0 +1,48 @@
+@model IEnumerable<ModeMen.Domain.Entities.Order>
+@{
+  Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+  ViewData["Title"] = "Commandes";
+  var q = (string?)ViewBag.Query;
+}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-xl font-semibold">Commandes</h1>
+  <form method="get" class="flex gap-2">
+    <input type="text" name="q" value="@q" placeholder="Rechercher client/email" class="border rounded px-3 py-2" />
+    <button class="bg-accent text-white rounded px-4">Rechercher</button>
+  </form>
+</div>
+<div class="overflow-x-auto bg-white border rounded">
+  <table class="min-w-full text-sm">
+    <thead class="text-gray-500">
+      <tr>
+        <th class="text-left p-2">#</th>
+        <th class="text-left p-2">Client</th>
+        <th class="text-left p-2">Email</th>
+        <th class="text-left p-2">Total</th>
+        <th class="text-left p-2">Date</th>
+        <th class="text-left p-2"></th>
+      </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+      <tr><td class="p-2 text-gray-500" colspan="6">Aucune commande</td></tr>
+    }
+    else
+    {
+      @foreach (var o in Model)
+      {
+        <tr class="border-t">
+          <td class="p-2">@o.Id</td>
+          <td class="p-2">@o.CustomerName</td>
+          <td class="p-2">@o.Email</td>
+          <td class="p-2">@o.Total.ToString("C2")</td>
+          <td class="p-2">@o.CreatedAt.ToLocalTime().ToString("g")</td>
+          <td class="p-2"><a class="text-accent" asp-action="Details" asp-route-id="@o.Id">Détails</a></td>
+        </tr>
+      }
+    }
+    </tbody>
+  </table>
+</div>
+

@@ -1,0 +1,127 @@
+@using ModeMen.Domain.Entities
+@model ModeMen.Infrastructure.Services.PagedResult<Product>
+@{
+    ViewData["Title"] = "Collection Homme";
+    // var categories = (IEnumerable<Category>)ViewBag.Categories; // Unused now
+    int? selected = (int?)ViewBag.SelectedCategoryId; // Keep for backward compatibility
+    string? search = (string?)ViewBag.Search;
+    string? sortBy = (string?)ViewBag.SortBy ?? "name";
+    string? sortDir = (string?)ViewBag.SortDir ?? "asc";
+    string? currentType = (string?)ViewBag.Type;
+}
+
+<div class="container py-5">
+    <!-- Header & Filters -->
+    <div class="row align-items-end mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <h6 class="text-uppercase ls-2 text-muted mb-2">Catalogue</h6>
+            <h1 class="display-5 fw-bold mb-0">Collection Homme</h1>
+        </div>
+        <div class="col-md-6">
+            <form method="get" class="card border-0 shadow-sm p-4 bg-light">
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                         <label class="form-label small text-uppercase fw-bold text-muted">Type de produit</label>
+                        <select name="type" class="form-select border-0 bg-white" onchange="this.form.submit()">
+                            <option value="">Tout voir</option>
+                            @if (ViewBag.Types is IEnumerable<ProductType> types)
+                            {
+                                foreach (var t in types)
+                                {
+                                    <option value="@t.Slug" selected="@(currentType == t.Slug ? "selected" : null)">@t.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label small text-uppercase fw-bold text-muted">Trier par</label>
+                        <select name="sortBy" class="form-select border-0 bg-white" onchange="this.form.submit()">
+                            <option value="name" selected="@(sortBy=="name" ? "selected" : null)">Nom</option>
+                            <option value="price" selected="@(sortBy=="price" ? "selected" : null)">Prix</option>
+                        </select>
+                        <input type="hidden" name="sortDir" value="@sortDir" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4 mb-5">
+        @foreach (var p in Model.Items)
+        {
+            var colors = p.Variants?.Select(v => v.Color).Where(c => !string.IsNullOrEmpty(c)).Distinct().Take(5).ToList() ?? new List<string>();
+            
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-card-modern h-100 border-0">
+                    <div class="img-container bg-light rounded-1 mb-3 position-relative">
+                         <a href="/Catalog/Details/@p.Id" class="d-block w-100 ratio ratio-3x4">
+                            <img src="@(p.Images.FirstOrDefault()?.Url ?? "https://via.placeholder.com/600x800?text=Produit")" 
+                                 class="w-100 h-100 object-fit-cover" 
+                                 alt="@p.Name">
+                        </a>
+                        
+                        @if ((DateTime.UtcNow - p.CreatedAt).TotalDays <= 30)
+                        {
+                            <span class="position-absolute top-0 start-0 m-2 badge bg-dark text-uppercase ls-1 rounded-0 fw-normal px-2 py-1" style="font-size: 0.7rem;">Nouveau</span>
+                        }
+
+                        <!-- Quick Actions (Hover Reveal) -->
+                        <div class="hover-reveal position-absolute bottom-0 end-0 m-3">
+                             <a href="/Catalog/Details/@p.Id" class="btn btn-light btn-sm rounded-circle shadow-sm p-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" title="Voir les détails">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="text-uppercase text-muted small ls-1 mb-1" style="font-size: 0.7rem;">@p.Brand?.Name • @p.ProductType?.Name</div>
+                        <h3 class="h6 mb-2 fw-normal">
+                             <a href="/Catalog/Details/@p.Id" class="text-dark text-decoration-none">@p.Name</a>
+                        </h3>
+                        <div class="fw-medium text-dark mb-2">@p.Price.ToString("C0")</div>
+                        
+                        @if (colors.Any())
+                        {
+                            <div class="d-flex justify-content-center gap-1">
+                                @foreach (var c in colors)
+                                {
+                                    <span class="color-dot" style="background-color: @c;" title="@c"></span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+<!-- Pagination minimaliste -->
+@if (Model.TotalPages > 1)
+{
+    <nav class="py-5 d-flex align-items-center justify-content-center gap-2 border-top mt-5">
+        @{ var prev = Model.Page - 1; var next = Model.Page + 1; }
+        
+        <a class="btn btn-link text-decoration-none @(Model.Page==1 ? "text-muted disabled" : "text-dark")" 
+           asp-action="Index" asp-route-type="@currentType" asp-route-categoryId="@selected" asp-route-search="@search" asp-route-sortBy="@sortBy" asp-route-sortDir="@sortDir" asp-route-page="@prev">
+            ← Précédent
+        </a>
+
+        @for (int i=1;i<=Model.TotalPages;i++)
+        {
+            <a class="btn btn-sm rounded-0 @(Model.Page==i ? "fw-bold text-decoration-underline text-dark" : "text-muted text-decoration-none")" 
+               asp-action="Index" asp-route-type="@currentType" asp-route-categoryId="@selected" asp-route-search="@search" asp-route-sortBy="@sortBy" asp-route-sortDir="@sortDir" asp-route-page="@i">
+                @i
+            </a>
+        }
+
+        <a class="btn btn-link text-decoration-none @(Model.Page==Model.TotalPages ? "text-muted disabled" : "text-dark")" 
+           asp-action="Index" asp-route-type="@currentType" asp-route-categoryId="@selected" asp-route-search="@search" asp-route-sortBy="@sortBy" asp-route-sortDir="@sortDir" asp-route-page="@next">
+            Suivant →
+        </a>
+    </nav>
+}
+

@@ -1,0 +1,27 @@
+@using Microsoft.AspNetCore.Identity
+@using ModeMen.Infrastructure.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (!SignInManager.IsSignedIn(User))
+{
+    <a class="hover:text-accent" asp-area="Identity" asp-page="/Account/Login" title="Se connecter">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.33 0-8 2.17-8 4.5V21h16v-2.5C20 16.17 16.33 14 12 14Z"/></svg>
+    </a>
+}
+else
+{
+    <div class="relative group">
+        <button class="hover:text-accent" title="Mon compte">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.33 0-8 2.17-8 4.5V21h16v-2.5C20 16.17 16.33 14 12 14Z"/></svg>
+        </button>
+        <div class="absolute right-0 hidden group-hover:block bg-white border rounded mt-2 p-2 w-48 shadow">
+            <div class="px-3 py-1 text-sm text-gray-500">@User.Identity!.Name</div>
+            <a class="block px-3 py-1 hover:bg-gray-100" asp-area="Identity" asp-page="/Account/Manage/Index">Mon compte</a>
+            <form method="post" asp-area="Identity" asp-page="/Account/Logout">
+                <button class="block w-full text-left px-3 py-1 hover:bg-gray-100" type="submit">Se déconnecter</button>
+            </form>
+        </div>
+    </div>
+}
+

@@ -1,0 +1,24 @@
+@model ModeMen.Domain.Entities.Category
+@{
+    ViewData["Title"] = "Modifier Catégorie";
+}
+<h2 class="text-xl font-semibold mb-4">Modifier Catégorie</h2>
+<form method="post" class="space-y-4 max-w-xl">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-red-600"></div>
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label class="block text-sm font-medium mb-1">Nom</label>
+        <input asp-for="Name" class="border rounded px-3 py-2 w-full" />
+        <span asp-validation-for="Name" class="text-red-600 text-sm"></span>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Slug</label>
+        <input asp-for="Slug" class="border rounded px-3 py-2 w-full" />
+    </div>
+    <div class="flex gap-2">
+        <button type="submit" class="bg-accent text-white rounded px-3 py-2">Enregistrer</button>
+        <a class="border rounded px-3 py-2" asp-action="Index">Annuler</a>
+    </div>
+</form>
+

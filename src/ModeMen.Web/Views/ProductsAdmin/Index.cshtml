@@ -1,0 +1,57 @@
+@model IEnumerable<ModeMen.Domain.Entities.Product>
+@{
+    ViewData["Title"] = "Produits";
+}
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-xl font-semibold">Produits</h2>
+  <a class="bg-accent text-white rounded px-3 py-2" asp-action="Create">Ajouter</a>
+</div>
+<div class="overflow-x-auto bg-white border rounded">
+  <table class="min-w-full text-sm">
+    <thead class="text-gray-500">
+      <tr>
+        <th class="text-left p-2">Nom</th>
+
+        <th class="text-left p-2">Type</th>
+        <th class="text-left p-2">Prix</th>
+        <th class="text-left p-2">Stock</th>
+        <th class="text-left p-2">Actif</th>
+        <th class="text-left p-2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+      <tr class="border-t">
+        <td class="p-2">@p.Name</td>
+
+        <td class="p-2">@p.ProductType?.Name</td>
+        <td class="p-2">@p.Price.ToString("C2")</td>
+        <td class="p-2">
+          @if (p.StockQuantity <= 5)
+          {
+            <span class="inline-flex items-center gap-2">
+              <span class="font-semibold text-red-700">@p.StockQuantity</span>
+              <span class="text-xs rounded bg-red-50 border border-red-200 text-red-800 px-2 py-0.5">Stock faible</span>
+            </span>
+          }
+          else
+          {
+            @p.StockQuantity
+          }
+        </td>
+        <td class="p-2">@p.IsActive</td>
+        <td class="p-2">
+          <div class="flex flex-wrap gap-2">
+            <a class="border rounded px-2 py-1 text-sm" asp-action="Edit" asp-route-id="@p.Id">Modifier</a>
+            <a class="border rounded px-2 py-1 text-sm" href="/VariantsAdmin?productId=@p.Id">Variantes</a>
+            <a class="border rounded px-2 py-1 text-sm" href="/ProductImagesAdmin?productId=@p.Id">Images</a>
+            <a class="bg-red-600 text-white rounded px-2 py-1 text-sm" asp-action="Delete" asp-route-id="@p.Id">Supprimer</a>
+          </div>
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+</div>
+

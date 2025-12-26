@@ -1,0 +1,51 @@
+@model ModeMen.Domain.Entities.Order
+@{
+  Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+  ViewData["Title"] = $"Commande #{Model.Id}";
+}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-xl font-semibold">Commande #@Model.Id</h1>
+  <a class="text-accent" asp-action="Index">← Retour</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="lg:col-span-2 rounded bg-white border">
+    <div class="p-4 border-b font-medium">Articles</div>
+    <div class="p-4 overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="text-gray-500">
+          <tr>
+            <th class="text-left p-2">Produit</th>
+            <th class="text-left p-2">Variante</th>
+            <th class="text-left p-2">Qté</th>
+            <th class="text-left p-2">Prix</th>
+            <th class="text-left p-2">Sous-total</th>
+          </tr>
+        </thead>
+        <tbody>
+        @foreach (var i in Model.Items)
+        {
+          <tr class="border-t">
+            <td class="p-2">@i.Product?.Name</td>
+            <td class="p-2">@i.Size @i.Color</td>
+            <td class="p-2">@i.Quantity</td>
+            <td class="p-2">@i.UnitPrice.ToString("C2")</td>
+            <td class="p-2">@i.LineTotal.ToString("C2")</td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="rounded bg-white border">
+    <div class="p-4 border-b font-medium">Détails client</div>
+    <div class="p-4 text-sm">
+      <div><span class="text-gray-500">Client:</span> @Model.CustomerName</div>
+      <div><span class="text-gray-500">Email:</span> @Model.Email</div>
+      <div><span class="text-gray-500">Adresse:</span> @Model.Address</div>
+      <div><span class="text-gray-500">Ville/Pays:</span> @Model.City / @Model.Country</div>
+      <div class="mt-3 font-medium">Total: @Model.Total.ToString("C2")</div>
+      <div class="text-gray-500">Créée le @Model.CreatedAt.ToLocalTime().ToString("f")</div>
+    </div>
+  </div>
+</div>
+

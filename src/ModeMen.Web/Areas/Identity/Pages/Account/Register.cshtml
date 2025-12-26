@@ -1,0 +1,70 @@
+@page
+@model RegisterModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Inscription";
+}
+
+<div class="container-fluid p-0 overflow-hidden bg-white">
+    <div class="row g-0 min-vh-100">
+        <!-- Form Column -->
+        <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center bg-white order-2 order-lg-1">
+            <div class="w-100 p-4 p-md-5" style="max-width: 500px;">
+                <div class="mb-5 text-center">
+                    <h1 class="display-6 fw-bold text-dark mb-2">Créer un compte</h1>
+                    <p class="text-muted">Rejoignez notre communauté exclusive</p>
+                </div>
+
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="needs-validation" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 bg-danger-subtle text-danger mb-4 rounded-3 small"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Input.Email" class="form-label small fw-semibold text-gray-500">EMAIL</label>
+                        <input asp-for="Input.Email" class="form-control form-control-tailwind" autocomplete="username" placeholder="nom@exemple.com" />
+                        <span asp-validation-for="Input.Email" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.Password" class="form-label small fw-semibold text-gray-500">MOT DE PASSE</label>
+                        <input asp-for="Input.Password" class="form-control form-control-tailwind" autocomplete="new-password" placeholder="••••••••" />
+                        <span asp-validation-for="Input.Password" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.ConfirmPassword" class="form-label small fw-semibold text-gray-500">CONFIRMER MOT DE PASSE</label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control form-control-tailwind" autocomplete="new-password" placeholder="••••••••" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                         <p class="small text-muted text-center">
+                            En créant un compte, vous acceptez nos <a href="#" class="text-dark text-decoration-none">Conditions d'utilisation</a> et notre <a href="#" class="text-dark text-decoration-none">Politique de confidentialité</a>.
+                        </p>
+                    </div>
+
+                    <button id="registerSubmit" type="submit" class="btn btn-tailwind-primary w-100 mb-4 shadow-sm">S'inscrire</button>
+
+                    <div class="text-center text-muted small">
+                        Déjà inscrit ? 
+                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-dark fw-bold text-decoration-none">Se connecter</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Visual Column (Cover Image) -->
+        <div class="col-lg-6 d-none d-lg-block position-relative bg-light order-1 order-lg-2">
+            <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=2000&auto=format&fit=crop" 
+                 class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" 
+                 alt="Men Style">
+             <div class="position-absolute top-0 end-0 w-100 p-5 text-end" style="background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);">
+                <h3 class="text-white fw-bold mb-0">Rejoignez le mouvement.</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

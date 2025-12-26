@@ -1,0 +1,97 @@
+@model (IEnumerable<ModeMen.Domain.Entities.Product>, IEnumerable<ModeMen.Domain.Entities.Product>)
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Nouvelle Collection Homme</h1>
+        <p class="hero-subtitle">Élégance. Confort. Style Intemporel.</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="/Catalog?categorySlug=Hommes" class="btn btn-primary">Découvrir la Collection</a>
+            <a href="/Catalog" class="btn btn-outline-light">Voir les Nouveautés</a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="display-5 mb-3">Nos Catégories Phares</h2>
+            <div class="d-flex justify-content-center">
+                <div style="width: 60px; height: 3px; background-color: var(--color-accent);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm transition-hover">
+                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
+                    <h3 class="card-title fw-bold ls-1 mb-3">Costumes</h3>
+                    <p class="card-text text-muted mb-4 small text-uppercase">L'élégance ultime</p>
+                    <a href="/Catalog?type=Costume" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm transition-hover">
+                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
+                    <h3 class="card-title fw-bold ls-1 mb-3">Chemises</h3>
+                    <p class="card-text text-muted mb-4 small text-uppercase">Le style au quotidien</p>
+                    <a href="/Catalog?type=Chemise" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm transition-hover">
+                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
+                    <h3 class="card-title fw-bold ls-1 mb-3">Pantalons</h3>
+                    <p class="card-text text-muted mb-4 small text-uppercase">Coupes modernes</p>
+                    <a href="/Catalog?type=Pantalon" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <div class="row text-center mt-5 mb-5 pt-5">
+        <div class="col-12">
+            <h2 class="display-6 mb-3">Tendance Actuelle</h2>
+            <div class="d-flex justify-content-center mb-4">
+                <div style="width: 40px; height: 2px; background-color: #000;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @if (Model.Item1 != null)
+        {
+            @foreach (var p in (IEnumerable<ModeMen.Domain.Entities.Product>)Model.Item1)
+            {
+                 <div class="col-sm-6 col-lg-3">
+                    <div class="card h-100 border-0 product-card-modern">
+                        <div class="img-container position-relative bg-light overflow-hidden" style="padding-top: 133%;"> <!-- 3:4 Aspect Ratio -->
+                            @{
+                                var imgUrl = p.Images?.FirstOrDefault()?.Url ?? $"https://via.placeholder.com/300x400?text={p.Name}";
+                            }
+                            <img src="@imgUrl" class="card-img-top position-absolute top-0 start-0 w-100 h-100 object-fit-cover transition-transform" alt="@p.Name">
+                            
+                            <!-- Hover Action -->
+                            <div class="hover-reveal position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-fade">
+                                <a href="/Catalog/Details/@p.Id" class="btn btn-light w-100 rounded-0 shadow-sm fw-bold text-uppercase" style="font-size: 0.8rem;">Voir le produit</a>
+                            </div>
+                        </div>
+                        <div class="card-body text-center p-3">
+                            <h5 class="card-title h6 fw-bold mb-1">
+                                <a href="/Catalog/Details/@p.Id" class="text-decoration-none text-dark">@p.Name</a>
+                            </h5>
+                            <p class="card-text text-muted small mb-0">@p.Price.ToString("C")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+

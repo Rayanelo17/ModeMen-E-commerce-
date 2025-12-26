@@ -1,0 +1,67 @@
+@model ModeMen.Web.Models.Admin.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="text-xl font-semibold mb-4">Dashboard</h1>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="rounded bg-white border p-4">
+    <div class="text-sm text-gray-500">Produits</div>
+    <div class="text-2xl font-semibold">@Model.ProductsCount</div>
+  </div>
+
+  <div class="rounded bg-white border p-4">
+    <div class="text-sm text-gray-500">Commandes</div>
+    <div class="text-2xl font-semibold">@Model.OrdersCount</div>
+  </div>
+  <div class="rounded bg-white border p-4">
+    <div class="text-sm text-gray-500">Stock faible (≤3)</div>
+    <div class="text-2xl font-semibold">@Model.LowStockCount</div>
+  </div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+  <div class="lg:col-span-2 rounded bg-white border">
+    <div class="p-4 border-b font-medium">Dernières commandes</div>
+    <div class="p-4 overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="text-gray-500">
+          <tr>
+            <th class="text-left p-2">#</th>
+            <th class="text-left p-2">Client</th>
+            <th class="text-left p-2">Email</th>
+            <th class="text-left p-2">Total</th>
+            <th class="text-left p-2">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+        @if (Model.RecentOrders.Count == 0)
+        {
+          <tr><td class="p-2 text-gray-500" colspan="5">Aucune commande récente</td></tr>
+        }
+        else
+        {
+          @foreach (var o in Model.RecentOrders)
+          {
+            <tr class="border-t">
+              <td class="p-2">@o.Id</td>
+              <td class="p-2">@o.CustomerName</td>
+              <td class="p-2">@o.Email</td>
+              <td class="p-2">@o.Total.ToString("C2")</td>
+              <td class="p-2">@o.CreatedAt.ToLocalTime().ToString("g")</td>
+            </tr>
+          }
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="rounded bg-white border">
+    <div class="p-4 border-b font-medium">Liens rapides</div>
+    <div class="p-4 flex flex-col gap-2 text-sm">
+      <a class="text-accent" href="/ProductsAdmin">→ Gérer les produits</a>
+
+      <a class="text-accent" href="/OrdersAdmin">→ Gérer les commandes</a>
+      <div class="text-gray-500 text-xs mt-2">Astuce: pour gérer les variantes ou les images, ouvre un produit dans “Produits”, puis clique “Variantes” ou “Images”.</div>
+    </div>
+  </div>
+</div>
+

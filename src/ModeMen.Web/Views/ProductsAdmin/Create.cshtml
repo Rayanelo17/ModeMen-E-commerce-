@@ -1,0 +1,49 @@
+@model ModeMen.Domain.Entities.Product
+@{
+    ViewData["Title"] = "Créer Produit";
+}
+<h2 class="text-xl font-semibold mb-4">Créer Produit</h2>
+<form method="post" enctype="multipart/form-data" class="space-y-4 max-w-2xl">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-red-600"></div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Nom</label>
+        <input asp-for="Name" class="border rounded px-3 py-2 w-full" />
+        <span asp-validation-for="Name" class="text-red-600 text-sm"></span>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Description</label>
+        <textarea asp-for="Description" class="border rounded px-3 py-2 w-full"></textarea>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Prix</label>
+        <input asp-for="Price" class="border rounded px-3 py-2 w-full" />
+        <span asp-validation-for="Price" class="text-red-600 text-sm"></span>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Stock</label>
+        <input asp-for="StockQuantity" class="border rounded px-3 py-2 w-full" />
+        <span asp-validation-for="StockQuantity" class="text-red-600 text-sm"></span>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Catégorie</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="border rounded px-3 py-2 w-full"></select>
+        <span asp-validation-for="CategoryId" class="text-red-600 text-sm"></span>
+    </div>
+    <div>
+        <label class="block text-sm font-medium mb-1">Type</label>
+        <select asp-for="ProductTypeId" asp-items="ViewBag.ProductTypes" class="border rounded px-3 py-2 w-full">
+            <option value="">(Sélectionner)</option>
+        </select>
+        <span asp-validation-for="ProductTypeId" class="text-red-600 text-sm"></span>
+    </div>
+    <div class="flex items-center gap-2">
+        <input id="isActive" type="checkbox" asp-for="IsActive" class="h-4 w-4" />
+        <label for="isActive" class="text-sm">Actif</label>
+    </div>
+    <div class="flex gap-2">
+        <button type="submit" class="bg-accent text-white rounded px-3 py-2">Enregistrer</button>
+        <a class="border rounded px-3 py-2" asp-action="Index">Annuler</a>
+    </div>
+</form>
+

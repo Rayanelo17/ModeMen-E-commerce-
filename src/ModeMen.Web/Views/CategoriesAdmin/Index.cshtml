@@ -1,0 +1,33 @@
+@model IEnumerable<ModeMen.Domain.Entities.Category>
+@{
+    ViewData["Title"] = "Catégories";
+}
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-xl font-semibold">Catégories</h2>
+  <a class="bg-accent text-white rounded px-3 py-2" asp-action="Create">Ajouter</a>
+</div>
+<div class="overflow-x-auto bg-white border rounded">
+  <table class="min-w-full text-sm">
+    <thead class="text-gray-500">
+      <tr>
+        <th class="text-left p-2">Nom</th>
+        <th class="text-left p-2">Slug</th>
+        <th class="text-left p-2"></th>
+      </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+      <tr class="border-t">
+        <td class="p-2">@c.Name</td>
+        <td class="p-2">@c.Slug</td>
+        <td class="p-2">
+          <a class="border rounded px-2 py-1 text-sm" asp-action="Edit" asp-route-id="@c.Id">Modifier</a>
+          <a class="bg-red-600 text-white rounded px-2 py-1 text-sm" asp-action="Delete" asp-route-id="@c.Id">Supprimer</a>
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+</div>
+

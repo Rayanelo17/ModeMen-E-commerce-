@@ -1,0 +1,172 @@
+@using ModeMen.Domain.Entities
+@model (IEnumerable<Product> featured, IEnumerable<Product> men)
+@{
+    Layout = "~/Views/Shared/_LayoutTailwind.cshtml";
+    ViewData["Title"] = "Mode Homme - Collection Premium";
+}
+
+<!-- Hero Fullscreen avec texte centré -->
+<section class="relative -mx-4 sm:-mx-6 lg:-mx-8 -mt-4">
+  <div class="relative h-screen min-h-[600px] flex items-center justify-center">
+    <img class="absolute inset-0 w-full h-full object-cover" 
+         src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=2000&auto=format&fit=crop" 
+         alt="Mode Homme Premium"/>
+    <div class="absolute inset-0 bg-black/20"></div>
+    
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl">
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-light tracking-wide mb-6 uppercase">
+        Élégance<br/>Intemporelle
+      </h1>
+      <p class="text-lg md:text-xl font-light mb-8 tracking-wide max-w-2xl mx-auto">
+        Découvrez notre collection exclusive de vêtements pour homme
+      </p>
+      <a href="/Catalog?categoryId=@(ViewBag.MenCatId)" 
+         class="inline-block border-2 border-white text-white px-8 py-3 text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-300">
+        Explorer la collection
+      </a>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+@section Scripts_Hero {
+<script>
+  // Contrôleur simple pour tous les carrousels [data-carousel]
+  document.querySelectorAll('[data-carousel]').forEach(root => {
+    const track = root.querySelector('[data-track]');
+    const prev = root.querySelector('[data-prev]');
+    const next = root.querySelector('[data-next]');
+    let index = 0;
+
+    function itemWidth() {
+      const card = track.children[0];
+      if (!card) return 0;
+      // Largeur exacte de la carte
+      return card.getBoundingClientRect().width + 16; // +gap approx si nécessaire
+    }
+    function visibleCount() {
+      const w = root.clientWidth;
+      if (w >= 1024) return 4; // lg
+      if (w >= 640) return 2;  // sm
+      return 1;                // base
+    }
+    function maxIndex() {
+      const total = track.children.length;
+      const vis = visibleCount();
+      return Math.max(0, total - vis);
+    }
+    function update() {
+      const x = -(index * itemWidth());
+      track.style.transform = `translateX(${x}px)`;
+    }
+    function go(delta) {
+      index = Math.min(Math.max(0, index + delta), maxIndex());
+      update();
+    }
+
+    prev?.addEventListener('click', () => go(-1));
+    next?.addEventListener('click', () => go(1));
+    window.addEventListener('resize', () => { index = Math.min(index, maxIndex()); update(); });
+
+    // Initial
+    update();
+    // Auto-play léger
+    setInterval(() => { index = (index >= maxIndex() ? 0 : index + 1); update(); }, 3500);
+  });
+</script>
+}
+</section>
+
+<!-- Section Catégories avec grandes images -->
+<section class="py-20">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    <a href="/Catalog?categorySlug=Homme" class="relative group overflow-hidden h-96">
+      <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=800&auto=format&fit=crop" 
+           class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Vestes">
+      <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-300"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <h3 class="text-white text-3xl font-light tracking-widest uppercase">Vestes</h3>
+      </div>
+    </a>
+    <a href="/Catalog?categorySlug=Homme" class="relative group overflow-hidden h-96">
+      <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=800&auto=format&fit=crop" 
+           class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Chemises">
+      <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-300"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <h3 class="text-white text-3xl font-light tracking-widest uppercase">Chemises</h3>
+      </div>
+    </a>
+    <a href="/Catalog?categorySlug=Homme" class="relative group overflow-hidden h-96">
+      <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800&auto=format&fit=crop" 
+           class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Pantalons">
+      <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-300"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <h3 class="text-white text-3xl font-light tracking-widest uppercase">Pantalons</h3>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Section Produits Vedette - Style Minimaliste -->
+<section class="py-20 bg-gray-50">
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-light tracking-wide uppercase mb-4">Nouvelle Collection</h2>
+    <p class="text-gray-600 font-light">Des pièces essentielles pour votre garde-robe</p>
+  </div>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    @foreach (var p in Model.featured)
+    {
+      <a href="/Catalog/Details/@p.Id" class="group">
+        <div class="relative overflow-hidden bg-white mb-4">
+          <img class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105" 
+               src="@(p.Images.FirstOrDefault()?.Url ?? "https://via.placeholder.com/600x800?text=Produit")" 
+               alt="@p.Name" />
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <button class="bg-white text-black p-3 rounded-full shadow-lg hover:bg-black hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">@p.Brand?.Name</div>
+          <div class="text-sm font-light mb-2">@p.Name</div>
+          <div class="text-black font-normal">@p.Price.ToString("C0")</div>
+        </div>
+      </a>
+    }
+  </div>
+  
+  <div class="text-center mt-12">
+    <a href="/Catalog" 
+       class="inline-block border-2 border-black text-black px-8 py-3 text-sm tracking-widest uppercase hover:bg-black hover:text-white transition-all duration-300">
+      Voir Tout
+    </a>
+  </div>
+</section>
+
+<!-- Bannière Promotionnelle -->
+<section class="relative h-[500px] -mx-4 sm:-mx-6 lg:-mx-8">
+  <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=2000&auto=format&fit=crop" 
+       class="w-full h-full object-cover" alt="Promotion"/>
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="absolute inset-0 flex items-center justify-center text-center text-white px-4">
+    <div>
+      <h2 class="text-5xl md:text-6xl font-light tracking-wide mb-6 uppercase">Style Intemporel</h2>
+      <p class="text-xl font-light mb-8">Des pièces qui traversent les saisons</p>
+      <a href="/Catalog?categoryId=@(ViewBag.MenCatId)" 
+         class="inline-block border-2 border-white text-white px-8 py-3 text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-300">
+        Découvrir
+      </a>
+    </div>
+  </div>
+</section>
+

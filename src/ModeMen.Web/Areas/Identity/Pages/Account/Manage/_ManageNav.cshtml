@@ -1,0 +1,30 @@
+@using ModeMen.Domain.Entities
+@using ModeMen.Infrastructure.Identity
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<ul class="nav flex-column gap-2">
+    <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-3 p-3 rounded-0 @(ViewContext.ViewData["ActivePage"] as string == "Index" ? "bg-dark text-white" : "bg-light text-dark hover-bg-gray")" asp-page="./Index">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            <span class="text-uppercase ls-1 small fw-bold">Mon Profil</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-3 p-3 rounded-0 @(ViewContext.ViewData["ActivePage"] as string == "ChangePassword" ? "bg-dark text-white" : "bg-light text-dark hover-bg-gray")" asp-page="./ChangePassword">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                 <span class="text-uppercase ls-1 small fw-bold">Mot de passe</span>
+        </a>
+    </li>
+    <!-- Orders Link (Placeholder, assuming Orders page exists or will exist) -->
+    <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-3 p-3 rounded-0 bg-light text-dark hover-bg-gray" href="/Orders">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+                 <span class="text-uppercase ls-1 small fw-bold">Mes Commandes</span>
+        </a>
+    </li>
+</ul>
+

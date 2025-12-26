@@ -1,0 +1,64 @@
+@model ModeMen.Domain.Entities.Order
+@{
+    ViewData["Title"] = "Paiement";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 text-uppercase ls-1 mb-5 text-center">Finaliser la Commande</h1>
+            
+            <div class="card border-0 shadow-sm bg-white">
+                <div class="card-body p-5">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-12">
+                                <h5 class="text-uppercase ls-1 text-muted mb-3">Informations Personnelles</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small text-uppercase">Nom Complet</label>
+                                <input asp-for="CustomerName" class="form-control p-3" placeholder="Votre nom" />
+                                <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small text-uppercase">Email</label>
+                                <input asp-for="Email" class="form-control p-3" placeholder="exemple@email.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 mb-5">
+                            <div class="col-12">
+                                <h5 class="text-uppercase ls-1 text-muted mb-3">Adresse de Livraison</h5>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small text-uppercase">Adresse</label>
+                                <input asp-for="Address" class="form-control p-3" placeholder="Numéro et rue" />
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small text-uppercase">Ville</label>
+                                <input asp-for="City" class="form-control p-3" />
+                                <span asp-validation-for="City" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small text-uppercase">Pays</label>
+                                <input asp-for="Country" class="form-control p-3" value="Maroc" />
+                                <span asp-validation-for="Country" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <a href="/Cart" class="btn btn-outline-secondary py-3 px-4 text-uppercase ls-1">Retour</a>
+                            <button type="submit" class="btn btn-primary flex-grow-1 py-3 text-uppercase ls-1 fw-bold shadow-sm">Confirmer et Payer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
