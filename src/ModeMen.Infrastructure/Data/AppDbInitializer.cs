@@ -252,7 +252,7 @@ public static class AppDbInitializer
         var db2 = scope2.ServiceProvider.GetRequiredService<AppDbContext>();
         
         var existingTypes = await db2.ProductTypes.Select(t => t.Name).ToListAsync();
-        if (!existingTypes.Contains("Chaussures"))
+        if (!existingTypes.Contains("Chaussures") || !existingTypes.Contains("Accessoires") || !existingTypes.Contains("Pantalon") || !existingTypes.Contains("T-shirt"))
         {
             var catH = await db2.Categories.FirstOrDefaultAsync(c => c.Name == "Homme");
             var brandUrban = await db2.Brands.FirstOrDefaultAsync(b => b.Name == "Urban Chic") ?? new Brand { Name = "Urban Chic" };
@@ -260,45 +260,60 @@ public static class AppDbInitializer
 
             if (catH != null)
             {
-                var typeChaussures = new ProductType { Name = "Chaussures", Slug = "chaussures" };
-                var typeAccessoires = new ProductType { Name = "Accessoires", Slug = "accessoires" };
-                db2.ProductTypes.AddRange(typeChaussures, typeAccessoires);
-                // Save types first to get IDs if needed, but EF handles it.
-                
-                var sneakersBlanc = new Product
-                {
-                    Name = "Sneakers Minimalistes",
-                    Category = catH,
-                    Brand = brandUrban,
-                    ProductType = typeChaussures,
-                    Price = 899m,
-                    StockQuantity = 50,
-                    Description = "Sneakers en cuir blanc. Design épuré."
-                };
-                var ceintureCuir = new Product
-                {
-                    Name = "Ceinture Cuir Marron",
-                    Category = catH,
-                    Brand = brandClassic,
-                    ProductType = typeAccessoires,
-                    Price = 249m,
-                    StockQuantity = 50,
-                    Description = "Ceinture en cuir véritable."
-                };
-                
-                db2.Products.AddRange(sneakersBlanc, ceintureCuir);
-                await db2.SaveChangesAsync();
+                var typesToAdd = new List<ProductType>();
+                if (!existingTypes.Contains("Chaussures")) typesToAdd.Add(new ProductType { Name = "Chaussures", Slug = "chaussures" });
+                if (!existingTypes.Contains("Accessoires")) typesToAdd.Add(new ProductType { Name = "Accessoires", Slug = "accessoires" });
+                if (!existingTypes.Contains("Pantalon")) typesToAdd.Add(new ProductType { Name = "Pantalon", Slug = "pantalon" });
+                if (!existingTypes.Contains("T-shirt")) typesToAdd.Add(new ProductType { Name = "T-shirt", Slug = "tshirt" });
 
-                db2.ProductVariants.AddRange(
-                    new ProductVariant { ProductId = sneakersBlanc.Id, Size = "42", Color = "#FFFFFF", SKU = "SMB-42-W", StockQuantity = 10 },
-                    new ProductVariant { ProductId = ceintureCuir.Id, Size = "90", Color = "#8B4513", SKU = "CCM-90-B", StockQuantity = 20 }
-                );
+                if (typesToAdd.Any())
+                {
+                    db2.ProductTypes.AddRange(typesToAdd);
+                    await db2.SaveChangesAsync();
+                }
 
-                db2.ProductImages.AddRange(
-                    new ProductImage { ProductId = sneakersBlanc.Id, Url = "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=800&auto=format&fit=crop", SortOrder = 1 },
-                    new ProductImage { ProductId = ceintureCuir.Id, Url = "https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=800&auto=format&fit=crop", SortOrder = 1 }
-                );
-                await db2.SaveChangesAsync();
+                // Initial seed for Chaussures/Accessoires products (only if they were missing and we just added them via the logic above, 
+                // but checking explicitly if they were missing from the START is safer to avoid dupes)
+                if (!existingTypes.Contains("Chaussures"))
+                {
+                     var typeChaussures = await db2.ProductTypes.FirstOrDefaultAsync(t => t.Slug == "chaussures");
+                     var typeAccessoires = await db2.ProductTypes.FirstOrDefaultAsync(t => t.Slug == "accessoires");
+                     
+                     if (typeChaussures != null && typeAccessoires != null) {
+                        var sneakersBlanc = new Product
+                        {
+                            Name = "Sneakers Minimalistes",
+                            Category = catH,
+                            Brand = brandUrban,
+                            ProductType = typeChaussures,
+                            Price = 899m,
+                            StockQuantity = 50,
+                            Description = "Sneakers en cuir blanc. Design épuré."
+                        };
+                        var ceintureCuir = new Product
+                        {
+                            Name = "Ceinture Cuir Marron",
+                            Category = catH,
+                            Brand = brandClassic,
+                            ProductType = typeAccessoires,
+                            Price = 249m,
+                            StockQuantity = 50,
+                            Description = "Ceinture en cuir véritable."
+                        };
+                        db2.Products.AddRange(sneakersBlanc, ceintureCuir);
+                        await db2.SaveChangesAsync();
+                        
+                        db2.ProductVariants.AddRange(
+                            new ProductVariant { ProductId = sneakersBlanc.Id, Size = "42", Color = "#FFFFFF", SKU = "SMB-42-W", StockQuantity = 10 },
+                            new ProductVariant { ProductId = ceintureCuir.Id, Size = "90", Color = "#8B4513", SKU = "CCM-90-B", StockQuantity = 20 }
+                        );
+                        db2.ProductImages.AddRange(
+                            new ProductImage { ProductId = sneakersBlanc.Id, Url = "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=800&auto=format&fit=crop", SortOrder = 1 },
+                            new ProductImage { ProductId = ceintureCuir.Id, Url = "https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=800&auto=format&fit=crop", SortOrder = 1 }
+                        );
+                        await db2.SaveChangesAsync();
+                     }
+                }
             }
         }
     }

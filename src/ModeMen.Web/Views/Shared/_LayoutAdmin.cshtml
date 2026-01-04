@@ -33,35 +33,36 @@
       <div class="flex h-16 items-center justify-between">
         <a href="/Admin" class="text-xl font-serif font-bold tracking-tight uppercase text-primary">ModeMen <span class="text-xs font-sans font-normal bg-stone-100 px-2 py-1 rounded ml-1 tracking-wider">Admin</span></a>
         <nav class="flex items-center gap-6 text-sm font-medium text-secondary">
-          <div class="relative" id="dd-catalog">
-            <button type="button" class="hover:text-accent" data-dd-toggle="dd-catalog-menu" aria-haspopup="true" aria-expanded="false">Catalogue ▾</button>
-            <div id="dd-catalog-menu" class="absolute hidden bg-white border rounded mt-2 p-2 w-56 shadow z-50">
-              <a class="block px-3 py-1 hover:bg-gray-100" href="/ProductsAdmin">Produits</a>
-              <a class="block px-3 py-1 hover:bg-gray-100" href="/OrdersAdmin">Commandes</a>
-            </div>
-          </div>
+
           <a class="hover:text-accent" href="/Admin">Dashboard</a>
           <a class="hover:text-accent" href="/">Voir le site</a>
-          @if (SignInManager.IsSignedIn(User))
-          {
-            <div class="relative group">
-              <button class="hover:text-accent">@User.Identity!.Name ▾</button>
-              <div class="absolute right-0 hidden group-hover:block bg-white border rounded mt-2 p-2 w-56 shadow">
-                <a class="block px-3 py-1 hover:bg-gray-100" asp-area="Identity" asp-page="/Account/Manage/Index">Mon compte</a>
-                <form method="post" asp-area="Identity" asp-page="/Account/Logout">
-                  <button class="block text-left w-full px-3 py-1 hover:bg-gray-100" type="submit">Se déconnecter</button>
-                </form>
+            @if (SignInManager.IsSignedIn(User))
+            {
+              <div class="relative">
+                <button id="user-menu-btn" class="flex items-center gap-1 hover:text-black focus:outline-none">
+                  <span class="font-bold">@User.Identity!.Name</span>
+                  <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white border border-gray-100 rounded-lg shadow-lg py-1 z-50">
+                  <div class="px-4 py-3 border-b border-gray-100">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">Connecté en tant que</p>
+                    <p class="text-sm font-medium text-gray-900 truncate">@User.Identity.Name</p>
+                  </div>
+                  <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black" asp-area="Identity" asp-page="/Account/Manage/Index">Mon profil</a>
+                  <form method="post" asp-area="Identity" asp-page="/Account/Logout">
+                    <button class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50" type="submit">Se déconnecter</button>
+                  </form>
+                </div>
               </div>
-            </div>
-          }
-          else
-          {
-            <a class="hover:text-accent" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
-          }
-        </nav>
+            }
+            else
+            {
+              <a class="text-sm font-medium hover:text-black" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
+            }
+          </nav>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     @if (TempData["Success"] is string msg)
     {
@@ -72,21 +73,20 @@
   @RenderSection("Scripts", required: false)
 <script>
   (function(){
-    const btn = document.querySelector('[data-dd-toggle="dd-catalog-menu"]');
-    const menu = document.getElementById('dd-catalog-menu');
+    const btn = document.getElementById('user-menu-btn');
+    const menu = document.getElementById('user-menu-dropdown');
     if (!btn || !menu) return;
-    function close(){ menu.classList.add('hidden'); btn.setAttribute('aria-expanded','false'); }
-    function open(){ menu.classList.remove('hidden'); btn.setAttribute('aria-expanded','true'); }
+    
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      if (expanded) close(); else open();
+      menu.classList.toggle('hidden');
     });
+    
     document.addEventListener('click', (e) => {
-      if (!menu.classList.contains('hidden')) close();
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
     });
-    // Garder ouvert si on clique à l'intérieur
-    menu.addEventListener('click', (e) => e.stopPropagation());
   })();
 </script>
 </body>

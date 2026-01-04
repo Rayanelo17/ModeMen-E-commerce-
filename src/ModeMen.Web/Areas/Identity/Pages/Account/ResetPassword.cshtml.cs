@@ -51,12 +51,23 @@ public class ResetPasswordModel : PageModel
         var user = await _userManager.FindByEmailAsync(Input.Email);
         if (user == null)
         {
-            TempData["Success"] = "Mot de passe réinitialisé si le compte existe.";
-            return RedirectToPage("./Login");
+            // Don't reveal account existence
+            return RedirectToPage("./ResetPasswordConfirmation");
         }
-        // Ici on ne met pas en oeuvre la validation du code / ResetPasswordAsync sans service d'email.
-        TempData["Success"] = "Mot de passe réinitialisé (simulation).";
-        return RedirectToPage("./Login");
+
+        var decodedCode = System.Text.Encoding.UTF8.GetString(Microsoft.AspNetCore.WebUtilities.WebEncoders.Base64UrlDecode(Input.Code));
+        var result = await _userManager.ResetPasswordAsync(user, decodedCode, Input.Password);
+
+        if (result.Succeeded)
+        {
+            return RedirectToPage("./ResetPasswordConfirmation");
+        }
+
+        foreach (var error in result.Errors)
+        {
+            ModelState.AddModelError(string.Empty, error.Description);
+        }
+        return Page();
     }
 }
 

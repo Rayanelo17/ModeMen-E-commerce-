@@ -60,6 +60,11 @@ a:hover {
     color: var(--color-accent);
 }
 
+/* Aspect Ratios */
+.ratio-3x4 {
+  --bs-aspect-ratio: 133.33%;
+}
+
 /* Utilities */
 .ls-1 {
     letter-spacing: 1px;

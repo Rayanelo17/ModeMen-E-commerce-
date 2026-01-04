@@ -24,6 +24,10 @@ public class Order
     [Required, MaxLength(100)]
     public string Country { get; set; } = string.Empty;
 
+    [Required, MaxLength(50)]
+    public string PaymentMethod { get; set; } = "CashOnDelivery"; // Default
+
+
     [Range(0, 999999999)]
     public decimal Total { get; set; }
 

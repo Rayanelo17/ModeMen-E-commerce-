@@ -28,6 +28,7 @@ public class ProductsAdminController : Controller
         var items = await _db.Products
             .Include(p => p.Category)
             .Include(p => p.ProductType)
+            .Include(p => p.Images)
             .OrderBy(p => p.Name)
             .ToListAsync();
         return View(items);
@@ -42,7 +43,7 @@ public class ProductsAdminController : Controller
 
     [HttpPost("Create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Product model)
+    public async Task<IActionResult> Create(Product model, IFormFile? imageFile, [FromServices] IWebHostEnvironment env)
     {
         if (!ModelState.IsValid)
         {
@@ -50,8 +51,39 @@ public class ProductsAdminController : Controller
             return View(model);
         }
         _db.Products.Add(model);
-        await _db.SaveChangesAsync();
-        TempData["Success"] = "Produit créé. Ajoutez maintenant les variantes (tailles/couleurs).";
+        await _db.SaveChangesAsync(); // Save to get Id
+
+        // Handle Image Upload
+        if (imageFile != null && imageFile.Length > 0)
+        {
+            try
+            {
+                var fileName = $"{model.Id}_{Guid.NewGuid()}{Path.GetExtension(imageFile.FileName)}";
+                var uploadPath = Path.Combine(env.WebRootPath, "images", "products");
+                Directory.CreateDirectory(uploadPath);
+                var filePath = Path.Combine(uploadPath, fileName);
+                
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await imageFile.CopyToAsync(stream);
+                }
+
+                var img = new ProductImage
+                {
+                    ProductId = model.Id,
+                    Url = $"/images/products/{fileName}",
+                    SortOrder = 0
+                };
+                _db.ProductImages.Add(img);
+                await _db.SaveChangesAsync();
+            }
+            catch(Exception ex) 
+            {
+                // Should log error, but for now just continue
+            }
+        }
+
+        TempData["Success"] = "Produit créé avec succès.";
 
         // After creating a product, guide admin to variants management.
         return Redirect($"/VariantsAdmin?productId={model.Id}");

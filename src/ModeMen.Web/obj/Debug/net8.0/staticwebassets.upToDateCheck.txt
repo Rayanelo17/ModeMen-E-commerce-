@@ -1,6 +1,12 @@
 wwwroot\css\site.css
 wwwroot\images\login-cover.png
+wwwroot\images\products\10_03ae7be3-77db-4acb-8201-169f33453aa8.avif
+wwwroot\images\products\9_55a61a95-2fef-4d76-8b45-6be7875045fc.png
 wwwroot\images\products\img_21ff8c67ddcb4bc9ba0d6cc04bb27a05.jpg
+wwwroot\images\products\img_3ef9d54484754898b39b8c2871243863.png
+wwwroot\images\products\img_7ad36cae8fa5410ca821bc71e3438dbf.png
+wwwroot\images\products\img_7bdeeac0c29f4d1ab5435e78f389830c.png
+wwwroot\images\products\img_856e38eb0d874941934fb67ad3fa252d.png
 wwwroot\images\products\img_b581e863557f4bfbb080079ecb6274d8.jpg
 wwwroot\images\products\img_cd31ee346d284d9799f59e5904ef4615.png
 wwwroot\images\products\prod_8376a263eb9b4fabadc89f8c60347107.png

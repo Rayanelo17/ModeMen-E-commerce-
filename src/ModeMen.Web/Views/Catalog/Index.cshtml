@@ -54,10 +54,18 @@
             
             <div class="col-6 col-md-4 col-lg-3">
                 <div class="product-card-modern h-100 border-0">
-                    <div class="img-container bg-light rounded-1 mb-3 position-relative">
-                         <a href="/Catalog/Details/@p.Id" class="d-block w-100 ratio ratio-3x4">
-                            <img src="@(p.Images.FirstOrDefault()?.Url ?? "https://via.placeholder.com/600x800?text=Produit")" 
-                                 class="w-100 h-100 object-fit-cover" 
+                    <div class="img-container position-relative bg-light overflow-hidden" style="padding-top: 133%;">
+                         <a href="/Catalog/Details/@p.Id" class="d-block position-absolute top-0 start-0 w-100 h-100">
+                            @{
+                                var catImg = p.Images.FirstOrDefault()?.Url;
+                                if (!string.IsNullOrEmpty(catImg))
+                                {
+                                    catImg = catImg.Replace("\\", "/");
+                                    if (!catImg.StartsWith("/") && !catImg.StartsWith("http")) catImg = "/" + catImg;
+                                }
+                            }
+                            <img src="@(catImg ?? "https://via.placeholder.com/600x800?text=Produit")" 
+                                 class="w-100 h-100 object-fit-cover transition-transform" 
                                  alt="@p.Name">
                         </a>
                         

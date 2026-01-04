@@ -25,7 +25,14 @@
     </div>
     <div>
         <label class="block text-sm font-medium mb-1">Prix (optionnel)</label>
-        <input asp-for="PriceOverride" class="border rounded px-3 py-2 w-full" />
+        <div class="relative">
+             <span class="absolute left-3 top-2.5 text-gray-500">Dh</span>
+             <input asp-for="PriceOverride" class="border rounded pl-10 pr-3 py-2 w-full" step="0.01" />
+        </div>
+        <div class="flex justify-between items-center mt-1">
+             <p class="text-xs text-gray-500">Laisser vide pour utiliser le prix du produit.</p>
+             <p class="text-xs font-medium text-gray-700">Prix de base : <span class="text-black">@product.Price.ToString("C")</span></p>
+        </div>
     </div>
     <div class="flex gap-2">
         <button type="submit" class="bg-accent text-white rounded px-3 py-2">Enregistrer</button>

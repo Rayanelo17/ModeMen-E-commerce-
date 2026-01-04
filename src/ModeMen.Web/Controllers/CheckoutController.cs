@@ -14,7 +14,7 @@ public class CheckoutController : Controller
     private readonly IPaymentService? _payment;
     private readonly IStripeService? _stripe;
 
-    public CheckoutController(ICartService cart, AppDbContext db, IPaymentService? payment, IStripeService? stripe)
+    public CheckoutController(ICartService cart, AppDbContext db, IPaymentService? payment = null, IStripeService? stripe = null)
     { _cart = cart; _db = db; _payment = payment; _stripe = stripe; }
 
     [HttpGet]

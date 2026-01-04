@@ -152,4 +152,5 @@ C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\refint\ModeMen.Web.
 C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\ModeMen.Web.pdb
 C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\ModeMen.Web.genruntimeconfig.cache
 C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\ref\ModeMen.Web.dll
+C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\ModeMen.Web.sourcelink.json
 C:\Users\c\Documents\projet\src\ModeMen.Web\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

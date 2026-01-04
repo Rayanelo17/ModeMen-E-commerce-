@@ -10,5 +10,6 @@
     <li>Email: @Model.Email</li>
     <li>Adresse: @Model.Address, @Model.City, @Model.Country</li>
     <li>Total: @Model.Total.ToString("C2")</li>
+    <li>Mode de Paiement: @(Model.PaymentMethod == "CreditCard" ? "Carte Bancaire" : "Paiement à la livraison")</li>
 </ul>
 

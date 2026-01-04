@@ -12,5 +12,7 @@ public class ProductVariant
     public string? SKU { get; set; }
     public int StockQuantity { get; set; }
     public decimal? PriceOverride { get; set; } // if null, use Product.Price
+
+    public ICollection<VariantAttribute> Attributes { get; set; } = new List<VariantAttribute>();
 }
 

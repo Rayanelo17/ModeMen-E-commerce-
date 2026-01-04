@@ -19,6 +19,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<VariantAttribute> VariantAttributes => Set<VariantAttribute>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

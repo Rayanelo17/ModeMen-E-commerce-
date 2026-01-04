@@ -104,7 +104,7 @@ public class SessionCartService : ICartService
     {
         if (quantity == 0) return;
 
-        var p = await _db.Products.AsNoTracking().Include(x => x.Variants).FirstOrDefaultAsync(x => x.Id == productId);
+        var p = await _db.Products.AsNoTracking().Include(x => x.Variants).Include(x => x.Images).FirstOrDefaultAsync(x => x.Id == productId);
         if (p == null) return;
 
         // If the product has variants, variantId must always be provided.
@@ -136,10 +136,27 @@ public class SessionCartService : ICartService
         if (desired < 0) desired = 0;
         if (desired > stock) desired = stock;
 
+        string? imageUrl = null;
+        var img = p.Images?.OrderBy(x => x.SortOrder).FirstOrDefault();
+        if (img != null)
+        {
+            imageUrl = img.Url.Replace("\\", "/");
+            if (!imageUrl.StartsWith("/") && !imageUrl.StartsWith("http")) imageUrl = "/" + imageUrl;
+        }
+
         if (item == null)
         {
             if (desired > 0)
-                cart.Items.Add(new CartItem { ProductId = p.Id, VariantId = varId, Name = p.Name, Size = size, Color = color, UnitPrice = price, Quantity = desired });
+                cart.Items.Add(new CartItem { 
+                    ProductId = p.Id, 
+                    VariantId = varId, 
+                    Name = p.Name, 
+                    Size = size, 
+                    Color = color, 
+                    ImageUrl = imageUrl,
+                    UnitPrice = price, 
+                    Quantity = desired 
+                });
         }
         else
         {

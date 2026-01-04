@@ -60,6 +60,7 @@ builder.Services.AddSession(options => { options.IdleTimeout = TimeSpan.FromMinu
 // App services
 builder.Services.AddScoped<ICatalogService, CatalogService>();
 builder.Services.AddScoped<ModeMen.Web.Services.ICartService, ModeMen.Web.Services.SessionCartService>();
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, ModeMen.Infrastructure.Services.EmailSender>();
 // Payment provider selection
 var provider = builder.Configuration["Payments:Provider"] ?? "Fake";
 if (string.Equals(provider, "Stripe", StringComparison.OrdinalIgnoreCase))

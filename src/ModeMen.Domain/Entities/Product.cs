@@ -21,8 +21,7 @@ public class Product
     [Range(0, int.MaxValue)]
     public int StockQuantity { get; set; }
 
-    [Required]
-    public int CategoryId { get; set; }
+    public int? CategoryId { get; set; }
     public Category? Category { get; set; }
 
     public int? BrandId { get; set; }

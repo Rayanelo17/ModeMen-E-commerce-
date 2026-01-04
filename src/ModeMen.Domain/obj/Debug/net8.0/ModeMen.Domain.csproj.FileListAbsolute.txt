@@ -9,3 +9,4 @@ C:\Users\c\Documents\projet\src\ModeMen.Domain\obj\Debug\net8.0\ModeMen.Domain.d
 C:\Users\c\Documents\projet\src\ModeMen.Domain\obj\Debug\net8.0\refint\ModeMen.Domain.dll
 C:\Users\c\Documents\projet\src\ModeMen.Domain\obj\Debug\net8.0\ModeMen.Domain.pdb
 C:\Users\c\Documents\projet\src\ModeMen.Domain\obj\Debug\net8.0\ref\ModeMen.Domain.dll
+C:\Users\c\Documents\projet\src\ModeMen.Domain\obj\Debug\net8.0\ModeMen.Domain.sourcelink.json

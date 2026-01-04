@@ -24,31 +24,81 @@
         </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm transition-hover">
-                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
-                    <h3 class="card-title fw-bold ls-1 mb-3">Costumes</h3>
-                    <p class="card-text text-muted mb-4 small text-uppercase">L'élégance ultime</p>
-                    <a href="/Catalog?type=Costume" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+    <div class="position-relative px-5">
+        <!-- Carousel Container -->
+        <div id="categoryCarousel" class="row flex-nowrap overflow-x-auto pb-4 g-4" style="scroll-behavior: smooth; scrollbar-width: none;">
+            <!-- 1. Costumes -->
+            <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=2080&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">COSTUMES</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">L'élégance ultime</p>
+                        <a href="/Catalog?type=Costume" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm transition-hover">
-                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
-                    <h3 class="card-title fw-bold ls-1 mb-3">Chemises</h3>
-                    <p class="card-text text-muted mb-4 small text-uppercase">Le style au quotidien</p>
-                    <a href="/Catalog?type=Chemise" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+            <!-- 2. Chemises -->
+            <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                     <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">CHEMISES</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">Le style au quotidien</p>
+                        <a href="/Catalog?type=Chemise" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm transition-hover">
-                <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa;">
-                    <h3 class="card-title fw-bold ls-1 mb-3">Pantalons</h3>
-                    <p class="card-text text-muted mb-4 small text-uppercase">Coupes modernes</p>
-                    <a href="/Catalog?type=Pantalon" class="btn btn-outline-dark rounded-0 px-4 text-uppercase fw-bold" style="font-size: 0.8rem;">Découvrir</a>
+            <!-- 3. Pantalons -->
+            <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                     <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=1974&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">PANTALONS</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">Coupes modernes</p>
+                        <a href="/Catalog?type=Pantalon" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+            <!-- 4. T-Shirts -->
+             <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                     <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1780&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">T-SHIRTS</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">Décontracté chic</p>
+                        <a href="/Catalog?type=T-shirt" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+            <!-- 5. Chaussures -->
+            <!-- 5. Chaussures -->
+            <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                     <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1614252369475-531eba835eb1?q=80&w=1964&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">CHAUSSURES</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">Le pas assuré</p>
+                        <a href="/Catalog?type=Chaussure" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Accessoires -->
+            <div class="col-10 col-md-4 flex-shrink-0">
+                <div class="card h-100 border-0 shadow-sm transition-hover overflow-hidden text-white" style="min-height: 400px;">
+                     <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+                    <div class="card-body text-center p-5 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <h3 class="card-title fw-bold ls-2 mb-3 display-6">ACCESSOIRES</h3>
+                        <p class="card-text mb-4 small text-uppercase ls-1 opacity-75">La touche finale</p>
+                        <a href="/Catalog?type=Accessoire" class="btn btn-outline-light rounded-0 px-4 py-2 text-uppercase fw-bold ls-1" style="border-width: 2px;">Découvrir</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -73,7 +123,9 @@
                     <div class="card h-100 border-0 product-card-modern">
                         <div class="img-container position-relative bg-light overflow-hidden" style="padding-top: 133%;"> <!-- 3:4 Aspect Ratio -->
                             @{
-                                var imgUrl = p.Images?.FirstOrDefault()?.Url ?? $"https://via.placeholder.com/300x400?text={p.Name}";
+                                var imgUrl = p.Images?.FirstOrDefault()?.Url;
+                                if (!string.IsNullOrEmpty(imgUrl) && !imgUrl.StartsWith("/") && !imgUrl.StartsWith("http")) imgUrl = "/" + imgUrl;
+                                if (string.IsNullOrEmpty(imgUrl)) imgUrl = $"https://via.placeholder.com/300x400?text={p.Name}";
                             }
                             <img src="@imgUrl" class="card-img-top position-absolute top-0 start-0 w-100 h-100 object-fit-cover transition-transform" alt="@p.Name">
                             

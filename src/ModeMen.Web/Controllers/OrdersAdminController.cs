@@ -29,6 +29,7 @@ public class OrdersAdminController : Controller
         return View(orders);
     }
 
+    [HttpGet("Details/{id}")]
     public async Task<IActionResult> Details(int id)
     {
         var order = await _db.Orders

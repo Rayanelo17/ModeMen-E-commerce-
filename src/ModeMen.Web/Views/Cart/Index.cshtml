@@ -40,9 +40,7 @@
                                         <div class="d-flex align-items-center">
                                              <!-- Image placeholder logic - ideally passed from backend, assuming purely illustrative URL for now or if backend supported it -->
                                             <div class="bg-light me-3 d-flex align-items-center justify-content-center overflow-hidden" style="width: 80px; height: 100px;">
-                                                 <!-- Note: In a real scenario, we'd need the image URL in the CartItemViewModel. 
-                                                      Using a placeholder or trying to guess based on ID if available -->
-                                                <img src="https://via.placeholder.com/160x200?text=@i.Name.Substring(0,1)" class="w-100 h-100 object-fit-cover" alt="@i.Name">
+                                                 <img src="@(i.ImageUrl ?? $"https://via.placeholder.com/160x200?text={i.Name.Substring(0,1)}")" class="w-100 h-100 object-fit-cover" alt="@i.Name">
                                             </div>
                                             <div>
                                                 <div class="fw-bold text-dark">@i.Name</div>

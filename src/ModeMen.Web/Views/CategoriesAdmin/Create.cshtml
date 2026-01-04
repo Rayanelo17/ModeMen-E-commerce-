@@ -21,3 +21,14 @@
     </div>
 </form>
 
+<script>
+    document.getElementById('Name').addEventListener('input', function(e) {
+        const title = e.target.value;
+        const slug = title.toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, '');
+        document.getElementById('Slug').value = slug;
+    });
+</script>
+

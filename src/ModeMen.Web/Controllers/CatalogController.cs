@@ -50,7 +50,7 @@ public class CatalogController : Controller
         var related = new List<Product>();
         
         // CategoryId is required (int), so we can just use it.
-        if (product.CategoryId > 0)
+        if (product.CategoryId.HasValue && product.CategoryId.Value > 0)
         {
             var categoryProducts = await _catalog.GetProductsAsync(product.CategoryId, null);
             related = categoryProducts.Where(p => p.Id != id).Take(4).ToList();
