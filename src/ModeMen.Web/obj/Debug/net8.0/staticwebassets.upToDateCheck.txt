@@ -13,3 +13,4 @@ wwwroot\images\products\prod_8376a263eb9b4fabadc89f8c60347107.png
 wwwroot\images\products\prod_ae2703a4548e4d68bcb8f489d20644e7.png
 wwwroot\images\products\prod_c18fe0b6067e4a55913e082091986e93.jpg
 wwwroot\images\products\prod_f093461e34da493b92083e79514abe58.png
+wwwroot\images\reset-pwd.png
